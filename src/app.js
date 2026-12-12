@@ -15,7 +15,7 @@ app.get("/user/:userId/:name/:age", (req, res)=>{
     console.log(req.query)
 
     //    & for dynamic routes like  /user/22  will give me { userId: '22' }
-    //      also can give "/user/:userId/:name/:age" will give { userId: '22', name: 'Anudeep', age: '28' }
+    //      also for /user/22/Anudeep/28 (in postman) we can give "/user/:userId/:name/:age" (in route) will give { userId: '22', name: 'Anudeep', age: '28' }
     console.log(req.params)
 
     res.send({firstName: "Anudeep", lastName: "Shetty"})
