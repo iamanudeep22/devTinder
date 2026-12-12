@@ -2,28 +2,23 @@ const express = require("express");
 
 const app = express();
 
-app.get("/user", (req, res)=> {
+// app.get(/a/, (req, res)=> {
+//     res.send({firstName: "Anudeep", lastName: "Shetty"})
+// })
+
+app.get(/.*fly$/, (req, res)=> {
     res.send({firstName: "Anudeep", lastName: "Shetty"})
 })
 
-app.post("/user", (req, res)=> {
+app.get("/user/:userId/:name/:age", (req, res)=>{
+    //    /user?userID=101&password=testing wil give the { userID: '101', password: 'testing' }
+    console.log(req.query)
+
+    //    & for dynamic routes like  /user/22  will give me { userId: '22' }
+    //      also can give "/user/:userId/:name/:age" will give { userId: '22', name: 'Anudeep', age: '28' }
+    console.log(req.params)
+
     res.send({firstName: "Anudeep", lastName: "Shetty"})
-})
-
-app.put("/user", (req, res)=> {
-    res.send("Updated successfully...!")
-})
-
-app.patch("/user", (req, res)=>{
-    res.send("Updated successfully!!!")
-})
-
-app.delete("/user", (req, res)=> {
-    res.send("Deleted successfully!!!")
-})
-
-app.use("/test",(req, res)=> {
-    res.send("Hellooo from server")
 })
 
 
