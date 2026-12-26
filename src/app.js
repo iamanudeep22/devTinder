@@ -1,25 +1,31 @@
 const express = require("express");
-
+const connectDB = require("./config/database")
 const app = express();
+const User = require('./models/user')
 
-// app.get(/a/, (req, res)=> {
-//     res.send({firstName: "Anudeep", lastName: "Shetty"})
-// })
+app.post("/signup", async (req, res) => {
+    const userObj = {
+        firstName: "Rohit",
+        lastName: "Sharma",
+        emailId: "rohitsharma45@gmail.com",
+        password: "rohit@123"
+    }
 
-app.get(/.*fly$/, (req, res)=> {
-    res.send({firstName: "Anudeep", lastName: "Shetty"})
+    const user = new User(userObj);
+
+    try {
+        await user.save();
+        res.send("User added successfully!!")
+    } catch(error){
+        res.status(400).send("Error saving the user!!")
+    }
+    
 })
 
-app.get("/user/:userId/:name/:age", (req, res)=>{
-    //    /user?userID=101&password=testing wil give the { userID: '101', password: 'testing' }
-    console.log(req.query)
 
-    //    & for dynamic routes like  /user/22  will give me { userId: '22' }
-    //      also for /user/22/Anudeep/28 (in postman) we can give "/user/:userId/:name/:age" (in route) will give { userId: '22', name: 'Anudeep', age: '28' }
-    console.log(req.params)
-
-    res.send({firstName: "Anudeep", lastName: "Shetty"})
+connectDB().then(() => {
+    console.log("Database connection successfull");
+    app.listen(3000,()=>{console.log("server is listening in port 3000")});
+}).catch((error) => {
+    console.log("Database cannot be established!!", error);
 })
-
-
-app.listen(3000,()=>{console.log("server is listening in port 3000")});
