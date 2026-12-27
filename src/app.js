@@ -86,7 +86,7 @@ app.delete("/user", async (req, res) => {
 app.patch("/user", async (req, res) => {
     try {
         const userId = req.body.userId;
-        const user = await User.findByIdAndUpdate({_id: userId}, req.body);
+        const user = await User.findByIdAndUpdate({_id: userId}, req.body, {runValidators: true});
         //  or
         //  const user = await User.findByIdAndUpdate(userId, req.body);
         res.send("Updated successfully");
