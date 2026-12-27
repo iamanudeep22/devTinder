@@ -83,15 +83,26 @@ app.delete("/user", async (req, res) => {
     }
 })
 
-app.patch("/user", async (req, res) => {
+app.patch("/user/:userId", async (req, res) => {
     try {
-        const userId = req.body.userId;
+        const ALLOWEDUPDATE = ["password", "gender", "skills", "age"]
+        const isUpdateAllowed = Object.keys(req.body).every((k)=> ALLOWEDUPDATE.includes(k));
+
+        if(!isUpdateAllowed){
+            throw new Error("Update not allowed!!");
+        }
+
+        if(req.body?.skills.length > 10){
+            throw new Error("Skills cannot be more than 10!")
+        }
+
+        const userId = req.params?.userId;
         const user = await User.findByIdAndUpdate({_id: userId}, req.body, {runValidators: true});
         //  or
         //  const user = await User.findByIdAndUpdate(userId, req.body);
         res.send("Updated successfully");
     } catch (err) {
-        res.status(400).send("Something went wrong", err);
+        res.status(400).send("Update failed:" + err.message);
     }
 })
 
