@@ -12,7 +12,7 @@ app.post("/signup", async (req, res) => {
         await user.save();
         res.send("User added successfully!!")
     } catch(error){
-        res.status(400).send("Error saving the user!!")
+        res.status(400).send("Error saving the user!!" + error.message);
     }
     
 })
@@ -85,14 +85,14 @@ app.delete("/user", async (req, res) => {
 
 app.patch("/user/:userId", async (req, res) => {
     try {
-        const ALLOWEDUPDATE = ["password", "gender", "skills", "age"]
+        const ALLOWEDUPDATE = ["password", "gender", "skills", "age", "photoUrl"]
         const isUpdateAllowed = Object.keys(req.body).every((k)=> ALLOWEDUPDATE.includes(k));
 
         if(!isUpdateAllowed){
             throw new Error("Update not allowed!!");
         }
 
-        if(req.body?.skills.length > 10){
+        if(req.body?.skills?.length > 10){
             throw new Error("Skills cannot be more than 10!")
         }
 
