@@ -66,6 +66,23 @@ app.get("/feed", async (req, res) => {
     }
 })
 
+app.delete("/user", async (req, res) => {
+    const userId = req.body.userId;
+    const user = await User.findByIdAndDelete(userId);
+    // or
+    //const user = await User.findByIdAndDelete({_id : userId})
+
+    try {
+        if(!user) {
+            res.status(404).send("User not found!!");
+        } else {
+            res.send("User deleted successfully");
+        }
+    } catch (err) {
+        res.status(400).send("Something went wrong", err);
+    }
+})
+
 
 connectDB().then(() => {
     console.log("Database connection successfull");
