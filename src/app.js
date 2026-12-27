@@ -3,15 +3,10 @@ const connectDB = require("./config/database")
 const app = express();
 const User = require('./models/user')
 
-app.post("/signup", async (req, res) => {
-    const userObj = {
-        firstName: "Rohit",
-        lastName: "Sharma",
-        emailId: "rohitsharma45@gmail.com",
-        password: "rohit@123"
-    }
+app.use(express.json());
 
-    const user = new User(userObj);
+app.post("/signup", async (req, res) => {
+    const user = new User(req.body);
 
     try {
         await user.save();
