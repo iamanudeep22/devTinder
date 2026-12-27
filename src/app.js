@@ -17,6 +17,55 @@ app.post("/signup", async (req, res) => {
     
 })
 
+app.get("/user", async (req, res) => {
+    try{
+        const user = await User.find({emailId : req.body.emailId});
+        if(user.length === 0){
+            res.status(404).send("User not found!!");
+        } else {
+            res.send(user);
+        }
+    }catch (err){
+        res.status(400).send("Something went wrong", err);
+    }
+
+})
+
+app.get("/userOne", async (req, res) => {
+    try {
+        const userOne = await User.findOne({emailId : req.body.emailId});
+        if(!userOne) {
+            res.status(404).send("User not found!!");
+        } else {
+            res.send(userOne);
+        }
+    } catch (err) {
+        res.status(400).send("Something went wrong", err);
+    }
+})
+
+app.get("/userbyId", async (req, res) => {
+    try {
+        const userbyId = await User.findById({_id: req.body._id});
+        if (!userbyId){
+            res.status(404).send("User not found!!");
+        } else {
+            res.send(userbyId);
+        }
+    } catch (err) {
+        res.status(400).send("Something went wrong", err);
+    }
+})
+
+app.get("/feed", async (req, res) => {
+    try {
+        const users = await User.find({});
+        res.send(users)
+    } catch (err) {
+        res.status(400).send("Something went wrong", err);
+    }
+})
+
 
 connectDB().then(() => {
     console.log("Database connection successfull");
